@@ -824,3 +824,7 @@ img[data-som]:focus-visible { outline: 0.2rem solid var(--laranja-claro); outlin
 .home-cards .mini-card--laranja { min-height: 22.3rem; }
 .home-cards .mini-card--verde { min-height: 22.2rem; }
 .home-cards .mini-card p { margin-bottom: 1.4rem; }
+/* Cachorro um pouco sobre a caixa verde (sem cobrir o texto) */
+.home-cao { left: -8.4rem; }
+.home-alvo--cao { left: 7.8rem; }
+.home-cards .mini-card--verde { padding-left: 3rem; padding-right: 1.4rem; }
