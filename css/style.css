@@ -755,3 +755,72 @@ img[data-som]:focus-visible { outline: 0.2rem solid var(--laranja-claro); outlin
 .adocao-texto .am, .adocao-texto .at { --i: 0 !important; }
 /* Ajudar: título dos remédios mais largo, em 2 linhas */
 .ajuda--itens h2 { white-space: nowrap; margin-left: -14rem; }
+
+/* ===================== Rodada 6: novo layout com degradês ===================== */
+/* Cores exatas do layout (extraídas do PDF) */
+:root {
+  --verde-a: #759042; --verde-b: #4f7642;
+  --laranja-a: #d57530; --laranja-b: #bc5e39;
+  --grad-verde: linear-gradient(180deg, var(--verde-a), var(--verde-b));
+  --grad-laranja: linear-gradient(180deg, var(--laranja-a), var(--laranja-b));
+}
+
+/* Superfícies verdes e laranjas passam a ser degradês */
+.menu, .mini-card--verde, .missao .caixa, .faixa-salvos, .ca--cachorro, .faixa--verde, .ajuda--itens,
+.bolha, .bolha:nth-of-type(2), .bolha:nth-of-type(3), .missao-painel, .bolha-aberta { background: var(--grad-verde); }
+.mini-card--laranja, .caixa, .sobre-nos, .sobre-historia, .ca--gato, .atributos, .parcerias, .ajuda--rifas { background: var(--grad-laranja); }
+.folha__verso { background: repeating-linear-gradient(45deg, rgba(255, 242, 203, .08) 0 1.2rem, transparent 1.2rem 2.4rem), var(--grad-laranja); box-shadow: inset 0 0 0 1.45rem transparent, inset 0 0 0 1.2rem var(--laranja-a), 0 1.6rem 4rem rgba(30, 36, 14, .35); }
+.chip[aria-pressed="true"], .valores button[aria-pressed="true"] { background: var(--grad-verde); }
+/* Sobre: "Você sabia" + Voluntários formam um único degradê que termina na cor do rodapé */
+.facts { background: linear-gradient(180deg, var(--verde-a), #628442); }
+.voluntarios { background: linear-gradient(180deg, #628442, var(--verde-b)); }
+/* Rodapé: cor final do degradê verde, sem linha (o degradê de cima continua nele) */
+.footer { background: var(--verde-b); }
+.footer--linha { box-shadow: none; }
+.hero::before { background: linear-gradient(180deg, rgba(79, 118, 66, 0) 45%, rgba(79, 118, 66, .55) 100%); }
+
+/* Círculos dos animais */
+.grade .moldura { --cor: var(--grad-verde); }
+.faixa-salvos .moldura { --cor: var(--creme); }
+.folha .moldura { --cor: var(--grad-laranja); }
+.ca .moldura, .ca--gato .moldura { --cor: var(--creme); }
+.ca--adotado .moldura, .ca--gato.ca--adotado .moldura { --cor: var(--grad-laranja); }
+.ca--adotado .moldura::before { box-shadow: none; }
+
+/* ---------- Home: caixas sobrepostas (laranja com o gato, verde com o cachorro) ---------- */
+.home-meio { overflow: hidden; }
+.home-cards { position: relative; display: block; left: auto; right: auto; top: auto; height: 54.3rem; margin: 2.2rem 0 0; }
+.home-cards .mini-card { position: absolute; z-index: 2; min-height: 0; border-radius: 1.9rem; padding: 3.6rem 1.8rem 2.6rem 2.6rem; }
+.home-cards .mini-card h2 { font-size: 1.95rem; line-height: 2.3rem; }
+.home-cards .mini-card p { font-size: 1.4rem; line-height: 1.95rem; margin: 1.5rem 0 0; max-width: 17.4rem; }
+.home-cards .mini-card .btn { margin-top: auto; }
+.home-cards .mini-card--laranja { left: 6.2rem; top: 3.8rem; width: 22.5rem; height: 22.3rem; }
+.home-cards .mini-card--verde { left: 22.9rem; top: 26.6rem; width: 21.5rem; height: 22.2rem; padding-left: 1.9rem; }
+.home-gato, .home-cao { position: absolute; pointer-events: none; height: auto; top: auto; }
+.home-gato { z-index: 3; left: auto; right: 0; bottom: 27.7rem; width: 57.7rem; transform: scaleX(-1); }
+.home-cao { z-index: 4; left: -10.5rem; bottom: 0; width: 50.1rem; transform: none; }
+.home-alvo { margin: 0; z-index: 5; }
+.home-alvo--gato { left: auto; right: 6.9rem; bottom: 27.7rem; width: 17.2rem; height: 22rem; }
+.home-alvo--cao { left: 5.7rem; right: auto; bottom: 0; width: 18.6rem; height: 28rem; }
+/* antes de surgir (a animação as tira de trás dos animais) */
+.js-anim .home-cards:not(.home-cards--surgiu) .mini-card--laranja { clip-path: inset(0 100% 0 0); }
+.js-anim .home-cards:not(.home-cards--surgiu) .mini-card--verde { clip-path: inset(0 0 0 100%); }
+
+/* ---------- Adoção: topo laranja com o título grande ---------- */
+.adocao-topo { position: relative; overflow: hidden; background: var(--grad-laranja); color: var(--creme); min-height: 32.8rem; padding-bottom: 3.2rem; }
+.adocao-titulo { position: relative; z-index: 0; font-size: 11.4rem; line-height: 1; letter-spacing: -0.035em; padding: 2rem 0 0 3.2rem; white-space: nowrap; }
+.adocao-intro { display: block; position: static; min-height: 0; padding: 0; }
+.adocao-texto { position: relative; z-index: 2; width: 21.7rem; margin: 1.6rem 0 0 3.3rem; padding: 0; font-size: 1.1rem; line-height: 1.36rem; }
+.adocao-texto p + p { margin-top: 1.36rem; }
+.adocao-intro__img { position: absolute; z-index: 1; right: -0.4rem; bottom: 0.6rem; top: auto; width: 25rem; }
+.secao-head--adote { margin-top: 5.4rem; }
+
+/* ---------- Adote / Salvos: a primeira fileira visível fica em destaque ---------- */
+.cards-animais .ca { transition: scale .5s cubic-bezier(.22, 1, .36, 1); }
+.cards-animais .ca--destaque { scale: 1.05; z-index: 1; }
+.home-cards .mini-card p { hyphens: auto; -webkit-hyphens: auto; }
+.home-cards .mini-card--verde p { max-width: 18.6rem; }
+.home-cards .mini-card { height: auto; }
+.home-cards .mini-card--laranja { min-height: 22.3rem; }
+.home-cards .mini-card--verde { min-height: 22.2rem; }
+.home-cards .mini-card p { margin-bottom: 1.4rem; }

@@ -256,4 +256,22 @@ window.NIPA_DADOS.then((animais) => {
     }, { threshold: 0.12 });
     cartas.forEach((el) => obs.observe(el));
   }
+
+  // A primeira fileira de cartas visível na tela fica um pouquinho maior;
+  // conforme a pessoa desce, o destaque passa para a fileira seguinte.
+  const header = document.querySelector(".header");
+  let pedidoDestaque = 0;
+  function destacarFileira() {
+    pedidoDestaque = 0;
+    const cartas = [...lista.querySelectorAll("[data-card]")];
+    const topo = (header ? header.getBoundingClientRect().bottom : 0) + 8;
+    const primeira = cartas.find((c) => { const r = c.getBoundingClientRect(); return r.bottom - r.height * 0.35 > topo; });
+    const linha = primeira ? primeira.offsetTop : null;
+    cartas.forEach((c) => c.classList.toggle("ca--destaque", c.offsetTop === linha));
+  }
+  const pedirDestaque = () => { if (!pedidoDestaque) pedidoDestaque = requestAnimationFrame(destacarFileira); };
+  window.addEventListener("scroll", pedirDestaque, { passive: true });
+  window.addEventListener("resize", pedirDestaque);
+  new MutationObserver(pedirDestaque).observe(lista, { childList: true });
+  pedirDestaque();
 });

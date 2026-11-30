@@ -186,3 +186,32 @@
 
   (document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve()).then(iniciar);
 })();
+
+/*
+ * Home — caixas "Ajude a Ajudar" e "Adoção" surgem dos animais:
+ * a laranja sai de trás do gato para a esquerda; a verde sai de trás do cachorro para a direita.
+ * (a caixa desliza e vai sendo revelada só do lado de fora do animal, como se saísse dele)
+ */
+(function () {
+  "use strict";
+  const area = document.querySelector(".home-cards");
+  if (!area) return;
+  if (!document.documentElement.classList.contains("js-anim")) { area.classList.add("home-cards--surgiu"); return; }
+  const laranja = area.querySelector(".mini-card--laranja");
+  const verde = area.querySelector(".mini-card--verde");
+  const R = "round 1.9rem";
+  const curva = "cubic-bezier(.22, 1, .36, 1)";
+  new IntersectionObserver((e, obs) => {
+    if (!e[0].isIntersecting) return;
+    obs.disconnect();
+    laranja.animate([
+      { translate: "100% 0", clipPath: `inset(0 100% 0 0 ${R})` },
+      { translate: "0 0", clipPath: `inset(0 0 0 0 ${R})` },
+    ], { duration: 1200, delay: 150, easing: curva, fill: "backwards" });
+    verde.animate([
+      { translate: "-100% 0", clipPath: `inset(0 0 0 100% ${R})` },
+      { translate: "0 0", clipPath: `inset(0 0 0 0 ${R})` },
+    ], { duration: 1200, delay: 450, easing: curva, fill: "backwards" });
+    area.classList.add("home-cards--surgiu");
+  }, { threshold: 0.25 }).observe(area);
+})();

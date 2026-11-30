@@ -62,10 +62,24 @@ window.NIPA_DADOS.then((animais) => {
       grade.classList.toggle("grade--fade", estado.loop || resta > 8);
     }
 
-    // Os animais surgem do "horizonte" um de cada vez, com um quique bem suave
+    // "Explosão" suave: o animal surge do próprio centro (foto e nome crescem a partir do meio)
+    const EXPLOSAO = [
+      { scale: 0, opacity: 0 },
+      { scale: 1.08, opacity: 1, offset: 0.55 },
+      { scale: 0.97, offset: 0.78 },
+      { scale: 1, opacity: 1 },
+    ];
+    const explodir = (el, atraso) => el.querySelectorAll(".animal__foto, .animal__rodape").forEach((p, j) =>
+      p.animate(EXPLOSAO, { duration: 900, delay: atraso + j * 90, easing: "cubic-bezier(.3,.7,.35,1)", fill: "backwards" }));
+
+    // Adote: os animais surgem do "horizonte" um de cada vez, com um quique bem suave.
+    // Salvos: cada um surge do próprio centro.
     function quicarEntrada() {
       if (semMovimento) return;
-      [...grade.querySelectorAll(".animal")].slice(0, 8).forEach((el, i) => el.animate(HORIZONTE, { duration: 1100, delay: 120 + i * 170, easing: "cubic-bezier(.33,.7,.4,1)", fill: "backwards" }));
+      const salvos = grade.classList.contains("grade--salvos");
+      [...grade.querySelectorAll(".animal")].slice(0, 8).forEach((el, i) => salvos
+        ? explodir(el, 120 + i * 170)
+        : el.animate(HORIZONTE, { duration: 1100, delay: 120 + i * 170, easing: "cubic-bezier(.33,.7,.4,1)", fill: "backwards" }));
     }
 
     function preencher() {
@@ -141,7 +155,7 @@ window.NIPA_DADOS.then((animais) => {
       grade.scrollLeft = alvo;
       estado.pos = grade.scrollLeft;
       estado.pausadoAte = performance.now() + 1600;
-      copias.forEach((el) => el.animate(HORIZONTE, { duration: 1100, easing: "cubic-bezier(.33,.7,.4,1)" }));
+      copias.forEach((el) => explodir(el, 0));
     }
     return { preencher, grade, destacar };
   }
