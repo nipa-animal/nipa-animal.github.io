@@ -114,6 +114,33 @@ window.NIPA_DADOS.then((animais) => {
     grade.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pausar(); }, { passive: true });
     grade.addEventListener("touchmove", pausar, { passive: true });
 
+    // No computador: arrastar a linha com o mouse (como o dedo no celular)
+    let arraste = null;
+    grade.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      arraste = { x: e.clientX, inicio: grade.scrollLeft, moveu: false };
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!arraste) return;
+      const dx = e.clientX - arraste.x;
+      if (!arraste.moveu && Math.abs(dx) < 6) return;
+      if (!arraste.moveu) { arraste.moveu = true; grade.classList.add("arrastando"); }
+      pausar();
+      grade.scrollLeft = arraste.inicio - dx;
+      normalizar();
+      estado.pos = grade.scrollLeft;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!arraste) return;
+      if (arraste.moveu) {
+        // Um arraste não conta como clique no animal
+        grade.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+        setTimeout(() => grade.classList.remove("arrastando"), 0);
+      }
+      arraste = null;
+    });
+    grade.addEventListener("dragstart", (e) => e.preventDefault());
+
     let pedido = 0;
     grade.addEventListener("scroll", () => {
       if (pedido) return;

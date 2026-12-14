@@ -106,5 +106,13 @@ document.addEventListener("DOMContentLoaded", () => {
     window.NIPA.copiar(codigo.value, e.currentTarget)
   );
 
-  selecionar(botoes[0]);
+  // A chave, o nome e a cidade podem ser trocados no painel de edição (data/textos/geral.json)
+  (window.NIPA_CONTEUDO || Promise.resolve(null)).then((c) => {
+    const g = (c && c.geral) || {};
+    if (g.pix_chave) PIX_CONFIG.chave = String(g.pix_chave).trim();
+    if (g.pix_nome) PIX_CONFIG.nome = String(g.pix_nome).trim();
+    if (g.pix_cidade) PIX_CONFIG.cidade = String(g.pix_cidade).trim();
+    chaveEl.textContent = PIX_CONFIG.chave;
+    selecionar(botoes[0]);
+  });
 });

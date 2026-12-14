@@ -1,10 +1,14 @@
-# Painel de edição do site da NIPA (Pages CMS — https://app.pagescms.org)
-# A NIPA edita os animais por aqui, pelo celular ou computador.
-# Cada alteração salva atualiza o site em cerca de 1 minuto.
+# Painel de edição do site do NIPA (Pages CMS — https://app.pagescms.org)
+# Aqui a equipe do NIPA edita os animais, os textos, as fotos e as informações de contato,
+# pelo celular ou pelo computador. Cada alteração salva atualiza o site em cerca de 1 minuto.
+#
+# Dicas para não desalinhar o layout:
+# - Textos: **duas estrelas** deixam em negrito; "Enter" quebra a linha; uma linha em branco separa parágrafos.
+# - Fotos: prefira PNG com fundo transparente e o mesmo enquadramento da foto atual.
 
 media:
-  input: assets/animais
-  output: assets/animais
+  input: assets
+  output: assets
   rename: safe
   categories: [image]
 
@@ -79,3 +83,141 @@ content:
         label: Rebeldia (0 a 100)
         type: number
         options: { min: 0, max: 100 }
+
+  - name: inicio
+    label: "Textos e fotos: Página inicial"
+    type: file
+    path: data/textos/inicio.json
+    format: json
+    fields:
+      - { name: foto_topo, label: Foto do topo, type: image, description: "Foto grande do começo da página (horizontal). O título aparece por cima, no canto de baixo." }
+      - { name: titulo, label: Título do topo, type: text, description: "Até 2 linhas curtas (cerca de 22 letras por linha)." }
+      - { name: introducao, label: Texto de apresentação, type: text, description: "Cerca de 3 linhas." }
+      - { name: ajude_titulo, label: "Caixa laranja: título", type: string, description: "Curto (cerca de 16 letras)." }
+      - { name: ajude_texto, label: "Caixa laranja: texto", type: text, description: "Até ~130 caracteres para caber na caixa." }
+      - { name: ajude_botao, label: "Caixa laranja: botão", type: string }
+      - { name: foto_gato, label: Foto do gato (caixa laranja), type: image, description: "PNG com fundo transparente, o animal encostado na borda de baixo." }
+      - { name: adocao_titulo, label: "Caixa verde: título", type: string, description: "Curto (cerca de 16 letras)." }
+      - { name: adocao_texto, label: "Caixa verde: texto", type: text, description: "Até ~130 caracteres para caber na caixa." }
+      - { name: adocao_botao, label: "Caixa verde: botão", type: string }
+      - { name: foto_cachorro, label: Foto do cachorro (caixa verde), type: image, description: "PNG com fundo transparente, o animal encostado na borda de baixo." }
+      - { name: sobre_titulo, label: "Sobre Nós: título", type: text, description: "Título grande; até 2 linhas curtas." }
+      - { name: sobre_texto, label: "Sobre Nós: texto", type: text, description: "Cerca de 6 linhas curtas." }
+      - { name: sobre_botao, label: "Sobre Nós: botão", type: string }
+      - { name: foto_sobre_nos, label: "Sobre Nós: foto", type: image, description: "PNG com fundo transparente." }
+      - { name: missao_titulo, label: "Missão e valores: título", type: string }
+      - { name: missao_dica, label: "Missão e valores: dica", type: string }
+      - { name: bolha1_titulo, label: "Bolha 1: título", type: string, description: "Curto: aparece dentro da bolha." }
+      - { name: bolha1_texto, label: "Bolha 1: texto", type: text }
+      - { name: bolha2_titulo, label: "Bolha 2: título", type: string, description: "Curto: aparece dentro da bolha." }
+      - { name: bolha2_texto, label: "Bolha 2: texto", type: text }
+      - { name: bolha3_titulo, label: "Bolha 3: título", type: string, description: "Curto: aparece dentro da bolha." }
+      - { name: bolha3_texto, label: "Bolha 3: texto", type: text }
+      - { name: avisos_titulo, label: "Avisos: título", type: string }
+      - { name: avisos_texto, label: "Avisos: texto", type: text }
+
+  - name: sobre
+    label: "Textos e fotos: Sobre"
+    type: file
+    path: data/textos/sobre.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: historia_1, label: "História (antes da assinatura)", type: text, description: "Deixe uma linha em branco entre os parágrafos." }
+      - { name: assinatura, label: Assinatura, type: string }
+      - { name: historia_2, label: "História (depois da assinatura)", type: text, description: "Deixe uma linha em branco entre os parágrafos." }
+      - { name: curiosidades_titulo, label: "Você sabia: título", type: string }
+      - { name: curiosidade1_destaque, label: "Curiosidade 1: número/destaque", type: string, description: "Bem curto (ex.: 2018, 100%)." }
+      - { name: curiosidade1_texto, label: "Curiosidade 1: texto", type: string, description: "Até ~70 caracteres." }
+      - { name: curiosidade2_destaque, label: "Curiosidade 2: número/destaque", type: string }
+      - { name: curiosidade2_texto, label: "Curiosidade 2: texto", type: string }
+      - { name: curiosidade3_destaque, label: "Curiosidade 3: número/destaque", type: string }
+      - { name: curiosidade3_texto, label: "Curiosidade 3: texto", type: string }
+      - { name: curiosidade4_destaque, label: "Curiosidade 4: número/destaque", type: string }
+      - { name: curiosidade4_texto, label: "Curiosidade 4: texto", type: string }
+      - { name: voluntarios_titulo, label: "Voluntários: título", type: string }
+      - name: voluntarios
+        label: Voluntários
+        type: object
+        list: true
+        description: "Adicione, remova ou reordene. Ficam 3 por linha."
+        fields:
+          - { name: nome, label: Nome, type: string, description: "Só o primeiro nome cabe melhor." }
+          - { name: foto, label: Foto, type: image, description: "Foto quadrada, rosto no centro (vira um círculo)." }
+
+  - name: adocao
+    label: "Textos e fotos: Adoção"
+    type: file
+    path: data/textos/adocao.json
+    format: json
+    fields:
+      - { name: titulo, label: Título grande, type: string, description: "Uma palavra curta (o título é bem grande)." }
+      - { name: introducao, label: Texto de apresentação, type: text, description: "Linha em branco separa parágrafos. **duas estrelas** = negrito." }
+      - { name: foto_topo, label: Foto do topo, type: image, description: "PNG com fundo transparente, encostada na borda de baixo." }
+      - { name: adote_titulo, label: "Título da linha de adoção", type: string }
+      - { name: salvos_titulo, label: "Título da linha de salvos", type: string }
+      - { name: ver_mais, label: "Texto do link Ver Mais", type: string }
+      - { name: pagina_adote_titulo, label: "Página Adote um amigo: título", type: string }
+      - { name: pagina_salvos_titulo, label: "Página Amigos salvos: título", type: string }
+      - { name: ficha_aviso, label: "Aviso no fim da ficha do animal", type: string }
+
+  - name: ajudar
+    label: "Textos e fotos: Ajudar"
+    type: file
+    path: data/textos/ajudar.json
+    format: json
+    fields:
+      - { name: titulo, label: Título do topo, type: text, description: "2 linhas curtas." }
+      - { name: dinheiro_titulo, label: "Doação em dinheiro: título", type: string }
+      - { name: dinheiro_texto, label: "Doação em dinheiro: texto", type: text }
+      - { name: dinheiro_botao, label: "Doação em dinheiro: botão", type: string }
+      - { name: foto_dinheiro, label: "Doação em dinheiro: foto", type: image, description: "PNG com fundo transparente." }
+      - { name: voluntario_titulo, label: "Trabalho voluntário: título", type: string }
+      - { name: voluntario_texto1, label: "Trabalho voluntário: 1º parágrafo", type: text }
+      - { name: voluntario_texto2, label: "Trabalho voluntário: 2º parágrafo", type: text }
+      - { name: voluntario_botao, label: "Trabalho voluntário: botão", type: string }
+      - { name: voluntario_mensagem, label: "Trabalho voluntário: mensagem pronta do WhatsApp", type: text }
+      - { name: foto_voluntario, label: "Trabalho voluntário: foto", type: image, description: "PNG com fundo transparente." }
+      - { name: itens_titulo, label: "Remédios/rações: título", type: text, description: "2 linhas de até ~20 letras." }
+      - { name: itens_texto, label: "Remédios/rações: texto", type: text }
+      - { name: itens_botao, label: "Remédios/rações: botão", type: string }
+      - { name: itens_mensagem, label: "Remédios/rações: mensagem pronta do WhatsApp", type: text }
+      - { name: foto_itens, label: "Remédios/rações: foto", type: image, description: "PNG com fundo transparente." }
+      - { name: parcerias_titulo, label: "Parcerias: título", type: string }
+      - { name: parcerias_texto1, label: "Parcerias: texto de cima", type: text }
+      - { name: parcerias_texto2, label: "Parcerias: frase antes dos parceiros", type: string }
+      - name: parceiros
+        label: Parceiros
+        type: object
+        list: true
+        description: "Ficam 3 por linha."
+        fields:
+          - { name: nome, label: Nome, type: text, description: "Use Enter para quebrar em linhas curtas." }
+          - { name: logo, label: Logo, type: image, description: "Logo do parceiro (aparece dentro do círculo)." }
+      - { name: parcerias_texto3, label: "Parcerias: texto de baixo", type: text }
+      - { name: parcerias_botao, label: "Parcerias: botão", type: string }
+      - { name: parcerias_mensagem, label: "Parcerias: mensagem pronta do WhatsApp", type: text }
+      - { name: loja_titulo, label: "Loja: título", type: text }
+      - { name: loja_texto, label: "Loja: texto", type: text }
+      - { name: loja_botao, label: "Loja: botão", type: string }
+      - { name: foto_loja, label: "Loja: foto", type: image, description: "PNG com fundo transparente." }
+      - { name: rifas_titulo, label: "Rifas: título", type: text }
+      - { name: rifas_texto, label: "Rifas: texto", type: text }
+      - { name: rifas_botao, label: "Rifas: botão", type: string }
+      - { name: rifas_mensagem, label: "Rifas: mensagem pronta do WhatsApp", type: text }
+      - { name: foto_rifas, label: "Rifas: foto", type: image, description: "PNG com fundo transparente." }
+
+  - name: geral
+    label: "Contato, Pix e loja"
+    type: file
+    path: data/textos/geral.json
+    format: json
+    fields:
+      - { name: nome_completo, label: Nome completo do NIPA (rodapé), type: string }
+      - { name: telefone, label: Telefone (como aparece no rodapé), type: string, description: "Ex.: +55 (11) 96833-7340" }
+      - { name: whatsapp, label: Número do WhatsApp, type: string, description: "Só números, com DDD. Ex.: 11968337340. É para onde vão os botões de contato." }
+      - { name: instagram, label: Instagram, type: string, description: "Com @. Ex.: @nipa_nucleoindependente" }
+      - { name: pix_chave, label: Chave Pix, type: string, description: "E-mail, CPF/CNPJ, telefone (+55...) ou chave aleatória. O QR Code é gerado com ela." }
+      - { name: pix_nome, label: "Pix: nome do recebedor", type: string, description: "Até 25 letras, sem acentos de preferência." }
+      - { name: pix_cidade, label: "Pix: cidade do recebedor", type: string, description: "Até 15 letras. Ex.: SAO PAULO" }
+      - { name: loja_link, label: Link da loja, type: string, description: "Endereço completo, começando com https://" }

@@ -17,12 +17,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&display=swap" rel="stylesheet">
-  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anim");</script>
-  <link rel="stylesheet" href="css/style.css?v=202611301219">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anim"); document.documentElement.classList.add("c-espera"); setTimeout(function () { document.documentElement.classList.remove("c-espera"); }, 1500);</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=202612141740">
 </head>
 <body>
   <header class="header">
-    <a class="header__logo" href="index.html">Logo</a>
+    <a class="header__logo" href="index.html" aria-label="NIPA — página inicial"><span class="marca" aria-hidden="true"></span></a>
     <nav class="header__nav" aria-label="Principal">
       <a href="sobre.html">Sobre</a>
       <a href="adocao.html" aria-current="page">Adoção</a>
@@ -32,26 +33,27 @@
   </header>
 
   <main>
-    <h1 class="titulo-pag" data-anim="titulo">Adote Um Amigo.</h1>
+    <h1 class="titulo-pag" data-anim="titulo" data-c="adocao.pagina_adote_titulo">Adote Um Amigo.</h1>
     <div class="cards-animais" data-cards="adote"></div>
   </main>
 
   <footer class="footer">
     <dl>
-      <div class="footer__linha"><dt>NIPA</dt><dd>Núcleo Independente de Proteção Animal</dd></div>
-      <div class="footer__linha"><dt>Telefone</dt><dd><a href="tel:+5511968337340">+55 (11) 96833-7340</a></dd></div>
-      <div class="footer__linha"><dt>Instagram</dt><dd><a href="https://instagram.com/nipa_nucleoindependente" target="_blank" rel="noopener">@nipa_nucleoindependente</a></dd></div>
+      <div class="footer__linha"><dt>NIPA</dt><dd data-c="geral.nome_completo">Núcleo Independente de Proteção Animal</dd></div>
+      <div class="footer__linha"><dt>Telefone</dt><dd><a href="tel:+5511968337340" data-c="geral.telefone" data-c-tel>+55 (11) 96833-7340</a></dd></div>
+      <div class="footer__linha"><dt>Instagram</dt><dd><a href="https://instagram.com/nipa_nucleoindependente" target="_blank" rel="noopener" data-c="geral.instagram" data-c-insta>@nipa_nucleoindependente</a></dd></div>
     </dl>
   </footer>
 
   <div class="folha-bg" data-folha-bg hidden>
     <div class="folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo" data-folha></div>
   </div>
-  <script src="js/sons.js?v=202611301219"></script>
-  <script src="js/main.js?v=202611301219"></script>
-  <script src="js/animacoes.js?v=202611301219"></script>
-  <script src="js/dados.js?v=202611301219"></script>
-  <script src="js/folha.js?v=202611301219"></script>
-  <script src="js/cards.js?v=202611301219"></script>
+  <script src="js/conteudo.js?v=202612141740"></script>
+  <script src="js/sons.js?v=202612141740"></script>
+  <script src="js/main.js?v=202612141740"></script>
+  <script src="js/animacoes.js?v=202612141740"></script>
+  <script src="js/dados.js?v=202612141740"></script>
+  <script src="js/folha.js?v=202612141740"></script>
+  <script src="js/cards.js?v=202612141740"></script>
 </body>
 </html>

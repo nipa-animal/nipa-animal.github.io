@@ -124,6 +124,7 @@
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const pronto = () => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), espera(450)])
     .then(() => new Promise((r) => requestAnimationFrame(() => r())))
+    .then(() => window.NIPA_CONTEUDO ? Promise.race([window.NIPA_CONTEUDO, espera(1500)]) : null) // textos editáveis já no lugar
     .then(() => window.NIPA_VT ? Promise.race([window.NIPA_VT.catch(() => {}), espera(300)]) : null)
     .then(iniciar);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pronto); else pronto();

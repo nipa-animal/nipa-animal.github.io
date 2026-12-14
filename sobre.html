@@ -17,12 +17,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&display=swap" rel="stylesheet">
-  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anim");</script>
-  <link rel="stylesheet" href="css/style.css?v=202611301219">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anim"); document.documentElement.classList.add("c-espera"); setTimeout(function () { document.documentElement.classList.remove("c-espera"); }, 1500);</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=202612141740">
 </head>
 <body>
   <header class="header">
-    <a class="header__logo" href="index.html">Logo</a>
+    <a class="header__logo" href="index.html" aria-label="NIPA — página inicial"><span class="marca" aria-hidden="true"></span></a>
     <nav class="header__nav" aria-label="Principal">
       <a href="sobre.html" aria-current="page">Sobre</a>
       <a href="adocao.html">Adoção</a>
@@ -33,55 +34,60 @@
 
   <main>
     <section class="sobre-historia">
-      <h1 class="sobre-logo" data-anim="correnteza">LOGO</h1>
+      <h1 class="sobre-logo" data-anim="correnteza"><span class="marca" aria-hidden="true"></span><span class="sr-only">NIPA</span></h1>
       <article class="historia">
-        <h2 data-anim="correnteza">Um sonho antigo...</h2>
+        <h2 data-anim="correnteza" data-c="sobre.titulo">Um sonho antigo...</h2>
         <div class="historia__texto">
+          <div class="c-bloco" data-c-paragrafos="sobre.historia_1">
           <p data-anim="correnteza">Somos um grupo de amigos sonhadores e amantes dos animais. A vida felizmente nos uniu e no ano de 2018 conseguimos firmar nosso projeto independente e tão sonhado de proteção animal.</p>
           <p data-anim="correnteza">Os animais sempre fizeram parte da minha vida, e devo isso à minha amada mãe, que desde cedo me ensinou a importância de amar, valorizar e respeitar todas as formas de vida, humanas ou não.</p>
           <p data-anim="correnteza">Nasci há 29 anos em uma família que já acolhia 28 cães resgatados. Essa convivência acompanhou toda a minha vida e contribuiu para construir minha relação com a proteção animal. Sou bióloga formada pela Universidade Paulista e mestre em Evolução e Diversidade pela Universidade Federal do ABC</p>
           <p data-anim="correnteza">O NIPA sempre foi um sonho. Após atuar em outras organizações do terceiro setor, encontrei na proteção animal uma realização tanto profissional quanto pessoal. Com toda a experiência adquirida, desejo construir um grupo independente de proteção animal, capaz de contribuir efetivamente para enfrentar o abandono de animais em nossa cidade.</p>
-          <cite data-anim="correnteza">Michaella Andrade (Diretora do NIPA)</cite>
+          </div>
+          <cite data-anim="correnteza" data-c="sobre.assinatura">Michaella Andrade (Diretora do NIPA)</cite>
+          <div class="c-bloco" data-c-paragrafos="sobre.historia_2">
           <p data-anim="correnteza">Atualmente não somos uma ONG pois não temos verba o suficiente nem espaço físico destinado a abrigar animais resgatados. Devido a todas essas dificuldades acabamos abrigando os animais dentro de nossas próprias casas e também contamos com a colaboração de amigos e colegas que nos ajudam oferecendo lar temporário, o que dificulta nosso trabalho e diminui nossas possibilidades de efetivar cada vez mais resgates.</p>
           <p data-anim="correnteza">Nossa missão é fazer a diferença e tentar contribuir para acabarmos com o sofrimento animal, não permitindo o abandono e os maus tratos, que infelizmente são comuns em nossa sociedade.</p>
           <p data-anim="correnteza">Trabalhamos de forma voluntária ajudando não só os nossos animais resgatados, mas também contribuindo e compartilhando nosso conhecimento, força de trabalho e doações com protetores carentes de São Paulo.</p>
           <p data-anim="correnteza">Dependendo apenas de doações para continuarmos na luta por eles, precisamos muito da ajuda seja financeira ou física.</p>
           <p data-anim="correnteza">Para maiores informações, entre em contato conosco!</p>
+          </div>
         </div>
       </article>
 
     </section>
 
     <section class="facts" aria-labelledby="facts-titulo">
-      <h2 id="facts-titulo">Você sabia?</h2>
+      <h2 id="facts-titulo" data-c="sobre.curiosidades_titulo">Você sabia?</h2>
       <div class="facts__grid">
-        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong>2018</strong>ano em que o NIPA foi formalizado</span></span></button>
-        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong>100%</strong>do nosso trabalho é voluntário</span></span></button>
-        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong>28</strong>cães resgatados viviam com a família da nossa diretora quando ela nasceu</span></span></button>
-        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong>SP</strong>ajudamos protetores carentes de São Paulo</span></span></button>
+        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong data-c="sobre.curiosidade1_destaque">2018</strong><span data-c="sobre.curiosidade1_texto">ano em que o NIPA foi formalizado</span></span></span></button>
+        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong data-c="sobre.curiosidade2_destaque">100%</strong><span data-c="sobre.curiosidade2_texto">do nosso trabalho é voluntário</span></span></span></button>
+        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong data-c="sobre.curiosidade3_destaque">28</strong><span data-c="sobre.curiosidade3_texto">cães resgatados viviam com a família da nossa diretora quando ela nasceu</span></span></span></button>
+        <button class="fact" type="button" aria-pressed="true"><span class="fact__giro"><span class="fact__frente" aria-hidden="true">?</span><span class="fact__verso"><strong data-c="sobre.curiosidade4_destaque">SP</strong><span data-c="sobre.curiosidade4_texto">ajudamos protetores carentes de São Paulo</span></span></span></button>
       </div>
     </section>
 
     <section class="voluntarios" aria-labelledby="vol-titulo">
-      <h2 id="vol-titulo" data-anim="titulo">Voluntários</h2>
-      <div class="voluntarios__grid">
-        <div class="voluntario"><div class="voluntario__foto" data-anim="bloco" data-anim-atraso="-0.3"></div><h3 data-anim="titulo" data-anim-atraso="0.1">Michaella</h3></div>
-        <div class="voluntario"><div class="voluntario__foto" data-anim="bloco" data-anim-atraso="0.05"></div><h3 data-anim="titulo" data-anim-atraso="0.45">Dayanne</h3></div>
-        <div class="voluntario"><div class="voluntario__foto" data-anim="bloco" data-anim-atraso="0.4"></div><h3 data-anim="titulo" data-anim-atraso="0.8">Celia</h3></div>
+      <h2 id="vol-titulo" data-anim="titulo" data-c="sobre.voluntarios_titulo">Voluntários</h2>
+      <div class="voluntarios__grid" data-c-lista="sobre.voluntarios" data-c-passo="0.35">
+        <div class="voluntario"><div class="voluntario__foto" data-anim="bloco" data-anim-atraso="-0.3" data-c-campo-img="foto"></div><h3 data-anim="titulo" data-anim-atraso="0.1" data-c-campo="nome">Michaella</h3></div>
+        <div class="voluntario"><div class="voluntario__foto" data-anim="bloco" data-anim-atraso="0.05" data-c-campo-img="foto"></div><h3 data-anim="titulo" data-anim-atraso="0.45" data-c-campo="nome">Dayanne</h3></div>
+        <div class="voluntario"><div class="voluntario__foto" data-anim="bloco" data-anim-atraso="0.4" data-c-campo-img="foto"></div><h3 data-anim="titulo" data-anim-atraso="0.8" data-c-campo="nome">Celia</h3></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <dl>
-      <div class="footer__linha"><dt>NIPA</dt><dd>Núcleo Independente de Proteção Animal</dd></div>
-      <div class="footer__linha"><dt>Telefone</dt><dd><a href="tel:+5511968337340">+55 (11) 96833-7340</a></dd></div>
-      <div class="footer__linha"><dt>Instagram</dt><dd><a href="https://instagram.com/nipa_nucleoindependente" target="_blank" rel="noopener">@nipa_nucleoindependente</a></dd></div>
+      <div class="footer__linha"><dt>NIPA</dt><dd data-c="geral.nome_completo">Núcleo Independente de Proteção Animal</dd></div>
+      <div class="footer__linha"><dt>Telefone</dt><dd><a href="tel:+5511968337340" data-c="geral.telefone" data-c-tel>+55 (11) 96833-7340</a></dd></div>
+      <div class="footer__linha"><dt>Instagram</dt><dd><a href="https://instagram.com/nipa_nucleoindependente" target="_blank" rel="noopener" data-c="geral.instagram" data-c-insta>@nipa_nucleoindependente</a></dd></div>
     </dl>
   </footer>
 
-  <script src="js/sons.js?v=202611301219"></script>
-  <script src="js/main.js?v=202611301219"></script>
-  <script src="js/animacoes.js?v=202611301219"></script>
+  <script src="js/conteudo.js?v=202612141740"></script>
+  <script src="js/sons.js?v=202612141740"></script>
+  <script src="js/main.js?v=202612141740"></script>
+  <script src="js/animacoes.js?v=202612141740"></script>
 </body>
 </html>

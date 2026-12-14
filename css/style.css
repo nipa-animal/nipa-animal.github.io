@@ -828,3 +828,60 @@ img[data-som]:focus-visible { outline: 0.2rem solid var(--laranja-claro); outlin
 .home-cao { left: -8.4rem; }
 .home-alvo--cao { left: 7.8rem; }
 .home-cards .mini-card--verde { padding-left: 3rem; padding-right: 1.4rem; }
+
+/* ===================== Logo oficial ===================== */
+/* A logo é desenhada pela máscara do SVG: assim ela assume a cor do texto (laranja, creme…) */
+.marca {
+  display: inline-block; vertical-align: middle; height: 1em; aspect-ratio: 2240 / 940;
+  background: currentColor;
+  -webkit-mask: url("../assets/logo.svg") center / contain no-repeat;
+  mask: url("../assets/logo.svg") center / contain no-repeat;
+}
+.header__logo { top: 2.15rem; line-height: 0; }
+.header__logo .marca { height: 2.9rem; }
+.menu__logo { line-height: 0; }
+.menu__logo .marca { height: 4.2rem; }
+.sobre-logo { line-height: 0; height: auto; padding: 4.6rem 0 3.4rem; }
+.sobre-logo .marca { height: 12rem; }
+.folha__verso .marca { height: 6rem; color: var(--creme); }
+
+/* ===================== Conteúdo editável ===================== */
+/* Enquanto os textos/fotos editados no painel carregam (no máx. 1,5 s), não mostra os antigos */
+.c-espera [data-c], .c-espera img[data-c-img], .c-espera [data-c-paragrafos], .c-espera [data-c-lista] { visibility: hidden; }
+.c-bloco { display: contents; }
+.voluntario__foto { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.parceiro__logo { background-size: 70% auto; background-position: center; background-repeat: no-repeat; }
+
+/* =========================================================
+   COMPUTADOR E TABLET (telas mais largas que a coluna do celular)
+   O conteúdo fica numa coluna central maior; as faixas coloridas
+   (cabeçalho, rodapé, faixas laranja/verde e a foto do topo) vão de ponta a ponta.
+   No celular nada muda.
+   ========================================================= */
+@media (min-width: 620px) {
+  html { font-size: clamp(12.5px, 1.12vw, 16.5px); overflow-x: clip; }
+  body { max-width: none; overflow-x: visible; }
+  body > .header, body > main, body > .footer { width: 100%; max-width: 48rem; margin-left: auto; margin-right: auto; }
+
+  /* Faixas de ponta a ponta (o fundo se estende para os lados, sem mexer no conteúdo) */
+  .header, .header.rolou { background: transparent; }
+  .header { border-image: linear-gradient(var(--creme), var(--creme)) fill 0 / 0 / 0 100vw; }
+  .header.rolou { border-image: linear-gradient(rgba(255, 242, 203, .78), rgba(255, 242, 203, .78)) fill 0 / 0 / 0 100vw; box-shadow: none; }
+  .header.rolou::after { content: ""; position: absolute; left: -100vw; right: -100vw; bottom: 0; height: 1.6rem; transform: translateY(100%); pointer-events: none;
+    background: linear-gradient(rgba(47, 56, 24, .1), rgba(47, 56, 24, 0)); }
+  .footer { border-image: linear-gradient(#4f7642, #4f7642) fill 0 / 0 / 0 100vw; }
+  .footer--claro { border-image: linear-gradient(var(--creme), var(--creme)) fill 0 / 0 / 0 100vw; }
+  .sobre-nos, .sobre-historia, .adocao-topo, .parcerias { border-image: var(--grad-laranja) fill 0 / 0 / 0 100vw; }
+  .faixa--verde, .faixa-salvos { border-image: var(--grad-verde) fill 0 / 0 / 0 100vw; }
+  .facts { border-image: linear-gradient(180deg, #759042, #628442) fill 0 / 0 / 0 100vw; }
+  .voluntarios { border-image: linear-gradient(180deg, #628442, #4f7642) fill 0 / 0 / 0 100vw; }
+
+  /* Foto do topo da página inicial: ocupa a largura toda da tela */
+  .hero { height: 34rem; margin-left: calc(24rem - 50vw); margin-right: calc(24rem - 50vw); background-position: center 35%; }
+  .hero h1 { left: calc(50vw - 24rem + 2.8rem); top: auto; bottom: 3.2rem; font-size: 3.2rem; line-height: 3.7rem; }
+
+  /* Linhas de animais: dá para arrastar com o mouse */
+  .grade { cursor: grab; }
+  .grade.arrastando { cursor: grabbing; user-select: none; }
+  .grade.arrastando .animal { pointer-events: none; }
+}

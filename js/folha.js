@@ -60,6 +60,7 @@
   const PATA = '<span class="pata" aria-hidden="true"></span>';
 
   // Moldura circular: a mesma foto duas vezes (recortada no círculo + livre acima dele)
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
   const moldura = (a, extra = "") => `
     <div class="moldura ${extra}">
       <div class="moldura__circ"><img src="${a.foto}" alt="Foto de ${a.nome}" loading="lazy" decoding="async"></div>
@@ -97,7 +98,7 @@
   if (folha) {
     folha.innerHTML = `
       <div class="folha__frente" data-frente></div>
-      <div class="folha__verso" aria-hidden="true"><span>Logo</span></div>`;
+      <div class="folha__verso" aria-hidden="true"><span class="marca"></span></div>`;
     frente = folha.querySelector("[data-frente]");
     brilho = document.createElement("div");
     brilho.className = "folha__brilho";
@@ -143,7 +144,7 @@
           ? '<span class="btn btn--verde" aria-disabled="true">Adotado</span>'
           : '<button class="btn btn--verde" type="button" data-adotar>Adotar</button>'}
       </div>
-      <p class="ficha__nota">*Todos os animais para a adoção já estão castrados, vermifugados e vacinados</p>
+      <p class="ficha__nota">${esc((window.NIPA_TEXTOS && window.NIPA_TEXTOS.adocao && window.NIPA_TEXTOS.adocao.ficha_aviso) || "*Todos os animais para a adoção já estão castrados, vermifugados e vacinados")}</p>
       ${navLista.length > 1 ? '<p class="ficha__dica">Deslize para os lados para ver outros amigos</p>' : ""}`;
   }
 

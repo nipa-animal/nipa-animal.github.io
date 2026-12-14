@@ -2,7 +2,8 @@
 (function () {
   "use strict";
 
-  const WHATSAPP = "5511968337340";
+  // Número padrão; o painel de edição (data/textos/geral.json) pode trocar
+  let WHATSAPP = "5511968337340";
   const linkWhats = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   const abrirWhats = (msg) => window.open(linkWhats(msg), "_blank", "noopener");
 
@@ -43,7 +44,7 @@
     nav.inert = true;
     nav.innerHTML = `
       <div class="menu__topo">
-        <a class="menu__logo" href="index.html" aria-label="Logo — página inicial">Logo</a>
+        <a class="menu__logo" href="index.html" aria-label="NIPA — página inicial"><span class="marca" aria-hidden="true"></span></a>
         <button class="menu__fechar" type="button" aria-label="Fechar menu">&times;</button>
       </div>
       <a href="sobre.html">Sobre</a>
@@ -307,6 +308,12 @@
     montarMenu();
     ligarNewsletter();
     ligarWhats();
+    // Quando o conteúdo editável chegar, atualiza o número do WhatsApp e os links
+    if (window.NIPA_CONTEUDO) window.NIPA_CONTEUDO.then((c) => {
+      const n = c && c.geral && String(c.geral.whatsapp || "").replace(/\D/g, "");
+      if (n) WHATSAPP = n.length <= 11 ? "55" + n : n;
+      ligarWhats();
+    });
     ligarPainelPix();
   });
 })();

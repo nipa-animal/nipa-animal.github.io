@@ -1,0 +1,21 @@
+{
+  "titulo": "Um sonho antigo...",
+  "historia_1": "Somos um grupo de amigos sonhadores e amantes dos animais. A vida felizmente nos uniu e no ano de 2018 conseguimos firmar nosso projeto independente e tão sonhado de proteção animal.\n\nOs animais sempre fizeram parte da minha vida, e devo isso à minha amada mãe, que desde cedo me ensinou a importância de amar, valorizar e respeitar todas as formas de vida, humanas ou não.\n\nNasci há 29 anos em uma família que já acolhia 28 cães resgatados. Essa convivência acompanhou toda a minha vida e contribuiu para construir minha relação com a proteção animal. Sou bióloga formada pela Universidade Paulista e mestre em Evolução e Diversidade pela Universidade Federal do ABC\n\nO NIPA sempre foi um sonho. Após atuar em outras organizações do terceiro setor, encontrei na proteção animal uma realização tanto profissional quanto pessoal. Com toda a experiência adquirida, desejo construir um grupo independente de proteção animal, capaz de contribuir efetivamente para enfrentar o abandono de animais em nossa cidade.",
+  "assinatura": "Michaella Andrade (Diretora do NIPA)",
+  "historia_2": "Atualmente não somos uma ONG pois não temos verba o suficiente nem espaço físico destinado a abrigar animais resgatados. Devido a todas essas dificuldades acabamos abrigando os animais dentro de nossas próprias casas e também contamos com a colaboração de amigos e colegas que nos ajudam oferecendo lar temporário, o que dificulta nosso trabalho e diminui nossas possibilidades de efetivar cada vez mais resgates.\n\nNossa missão é fazer a diferença e tentar contribuir para acabarmos com o sofrimento animal, não permitindo o abandono e os maus tratos, que infelizmente são comuns em nossa sociedade.\n\nTrabalhamos de forma voluntária ajudando não só os nossos animais resgatados, mas também contribuindo e compartilhando nosso conhecimento, força de trabalho e doações com protetores carentes de São Paulo.\n\nDependendo apenas de doações para continuarmos na luta por eles, precisamos muito da ajuda seja financeira ou física.\n\nPara maiores informações, entre em contato conosco!",
+  "curiosidades_titulo": "Você sabia?",
+  "curiosidade1_destaque": "2018",
+  "curiosidade1_texto": "ano em que o NIPA foi formalizado",
+  "curiosidade2_destaque": "100%",
+  "curiosidade2_texto": "do nosso trabalho é voluntário",
+  "curiosidade3_destaque": "28",
+  "curiosidade3_texto": "cães resgatados viviam com a família da nossa diretora quando ela nasceu",
+  "curiosidade4_destaque": "SP",
+  "curiosidade4_texto": "ajudamos protetores carentes de São Paulo",
+  "voluntarios_titulo": "Voluntários",
+  "voluntarios": [
+    { "nome": "Michaella", "foto": "" },
+    { "nome": "Dayanne", "foto": "" },
+    { "nome": "Celia", "foto": "" }
+  ]
+}
